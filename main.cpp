@@ -1,18 +1,69 @@
 #include <iostream>
+#include <fstream>
+#include <algorithm>
+#include <vector>
+using namespace std;
 
-// TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+class MatrizAdyacencia {
+public:
+    MatrizAdyacencia(){};
+    ~MatrizAdyacencia(){};
 
-int main() {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
+    /* Hay que leer los archivos, articulos.txt y enlaces.txt
+    articulos son los vértices y enlaces las aristas.
+    */
+    //Digamos que esta va a ser la lectura para una matriz de adyacencia.
+    void readFileMatriz(string text1, string text2) {
+        ifstream f(text1);
+        ifstream t(text2);
+        if (!f.is_open()) {
+            cerr << "¡Error!, ¡Error!, no se ha encontrado el archivo" << endl;
+            return;
+        }
 
-    const auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
+        string line;
+        while (getline(f, line)) {
+            //Leer cada articulo - Importante para después la creación de grafos.
+            if (line != "") { sites.push_back(line); } // Agrega el artículo.
+        }
+        int size = sites.size();
+        matrizAdyacencia.assign(size, vector<int>(size));
 
-    for (int i = 1; i <= 5; i++) {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
+        if (!t.is_open()) {
+            cerr << "¡Error!, ¡Error!, no se ha encontrado el archivo" << endl;
+            return;
+        }
+
+        string site, conexion;
+        while (t >> site >> conexion) {
+            int indiceX = -1, indiceY = -1;
+
+            vector<string>::iterator resultado = lower_bound(sites.begin(), sites.end(), site);
+            // Buscar la posición del primer articulo en la matriz
+            if (resultado != sites.end() && *resultado == site) {
+                indiceX = resultado - sites.begin();
+            }
+            resultado = lower_bound(sites.begin(), sites.end(), conexion);
+            // Buscar la posición del segundo articulo en la matriz
+            if (resultado != sites.end() && *resultado == conexion) {
+                indiceY = resultado - sites.begin();
+            }
+
+            if (indiceX >= 0 && indiceX < size && indiceY >= 0 && indiceY < size) {
+                matrizAdyacencia[indiceX][indiceY] = 1;
+            }
+        }
+        f.close();
+        return;
     }
 
+private:
+    vector<vector<int> > matrizAdyacencia;
+    vector<string> sites;
+};
+
+int main() {
+    MatrizAdyacencia matriz;
+    matriz.readFileMatriz("articulos.txt", "enlaces.txt");
     return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }
