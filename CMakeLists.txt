@@ -3,4 +3,10 @@ project(Taller3_PatricioVidal_VicenteGarriga_MartinAlvarado)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(Taller3_PatricioVidal_VicenteGarriga_MartinAlvarado main.cpp)
+add_executable(Taller3_PatricioVidal_VicenteGarriga_MartinAlvarado
+        main.cpp
+        MatrizAdyacencia.cpp
+        MatrizAdyacencia.h
+        Grafo.cpp
+        Grafo.h
+)
