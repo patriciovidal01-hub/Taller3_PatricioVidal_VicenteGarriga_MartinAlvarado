@@ -1,22 +1,22 @@
 //
 // Created by patri on 14-12-2026.
 //
-#include <vector>
-#include <string>
 #ifndef TALLER3_PATRICIOVIDAL_VICENTEGARRIGA_MARTINALVARADO_MATRIZADYACENCIA_H
 #define TALLER3_PATRICIOVIDAL_VICENTEGARRIGA_MARTINALVARADO_MATRIZADYACENCIA_H
+#include <vector>
+#include <string>
+#include "Grafo.h"
 
-class MatrizAdyacencia {
+class MatrizAdyacencia : public Grafo{
     public:
-    MatrizAdyacencia();
-    ~MatrizAdyacencia();
-    void readFileMatriz(std::string text1, std::string text2);
-    const std::vector<std::vector<int>>& getMatriz() const;
-    const std::vector<std::string>& getSites() const;
+        MatrizAdyacencia();
+        ~MatrizAdyacencia();
+        const std::vector<std::vector<int>>& getMatriz() const;
+        void inicializarGrafo(int size) override;
+        void agregarArista(int indiceX, int indiceY) override;
 
-private:
-    std::vector<std::vector<int>> matrizAdyacencia;
-    std::vector<std::string> vertices;
+    private:
+        std::vector<std::vector<int>> matrizAdyacencia;
 };
 
 

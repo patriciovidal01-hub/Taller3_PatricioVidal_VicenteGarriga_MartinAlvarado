@@ -3,11 +3,9 @@
 #include <algorithm>
 #include <vector>
 #include <string>
+#include "Grafo.h"
 #include "MatrizAdyacencia.h"
 using namespace std;
-
-using edge = pair<int, int>;
-
 class ListaArco {
 public:
     ListaArco();
@@ -45,22 +43,10 @@ public:
 
 private:
     vector<string> vertices;
-    vector<edge> aristas;
 };
 
 
 int main() {
     MatrizAdyacencia matriz;
-    matriz.readFileMatriz("articulos.txt", "enlaces.txt");
-    cout << matriz.getSites().size() << endl;
-    int contador = 0;
-    for (int i = 0; i < matriz.getSites().size(); i++) {
-        for (int j = 0; j < matriz.getSites().size(); j++) {
-            if (matriz.getMatriz()[i][j] == 1) {
-                contador++;
-            }
-        }
-    }
-    cout << contador << endl;
     return 0;
 }

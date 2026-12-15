@@ -22,6 +22,7 @@ void Grafo::leerArticulos(std::ifstream &archivo) {
 
 void Grafo::leerEnlaces(std::ifstream &archivo) {
     int size = vertices.size();
+    inicializarGrafo(size);
     std::string site, conexion;
     while (archivo >> site >> conexion) {
         int indiceX = -1, indiceY = -1;
@@ -38,8 +39,12 @@ void Grafo::leerEnlaces(std::ifstream &archivo) {
         }
 
         if (indiceX >= 0 && indiceX < size && indiceY >= 0 && indiceY < size) {
-            AgregarArista(indiceX, indiceY);
+            agregarArista(indiceX, indiceY);
         }
 
     }
+}
+
+const std::vector<std::string> &Grafo::getVertices() const {
+    return vertices;
 }

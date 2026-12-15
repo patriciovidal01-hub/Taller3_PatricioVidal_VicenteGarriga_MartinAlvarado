@@ -11,13 +11,15 @@
 
 class Grafo {
     public:
-    Grafo();
-    virtual ~Grafo() = default;
-    void leerArticulos(std::ifstream &archivo);
-    void leerEnlaces(std::ifstream &archivo);
-    virtual void AgregarArista(int indiceX, int indiceY) = 0;
+        Grafo();
+        virtual ~Grafo() = default;
+        void leerArticulos(std::ifstream &archivo);
+        void leerEnlaces(std::ifstream &archivo);
+        virtual void inicializarGrafo(int size) = 0;
+        virtual void agregarArista(int indiceX, int indiceY) = 0;
+        const std::vector<std::string>& getVertices() const;
     protected:
-    std::vector<std::string> vertices;
+        std::vector<std::string> vertices;
 };
 
 
