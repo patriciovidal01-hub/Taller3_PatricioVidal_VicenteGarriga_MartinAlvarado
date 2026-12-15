@@ -11,4 +11,6 @@ add_executable(Taller3_PatricioVidal_VicenteGarriga_MartinAlvarado
         Grafo.h
         ListaArco.cpp
         ListaArco.h
+        ListaAdyacencia.cpp
+        ListaAdyacencia.h
 )
