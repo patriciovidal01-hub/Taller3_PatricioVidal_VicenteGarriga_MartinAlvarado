@@ -14,7 +14,7 @@ class MatrizAdyacencia : public Grafo{
         const std::vector<std::vector<int>>& getMatriz() const;
         void inicializarGrafo(int size) override;
         void agregarArista(int indiceX, int indiceY) override;
-
+        std::vector<std::string> recorridoBFS(std::string inicio, std::string destino) override;
     private:
         std::vector<std::vector<int>> matrizAdyacencia;
 };
