@@ -14,7 +14,7 @@ class ListaAdyacencia : public Grafo {
         ~ListaAdyacencia();
         void inicializarGrafo(int size) override;
         void agregarArista(int indiceX, int indiceY) override;
-        std::vector<std::string> recorridoBFS(std::string inicio, std::string destino) override;
+        void obtenerVecinos(int indice, std::vector<int> &vecinos) override;
     private:
         std::vector<std::vector<int>> aristas;
 };

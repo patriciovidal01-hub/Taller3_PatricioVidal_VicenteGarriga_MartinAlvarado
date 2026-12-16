@@ -18,7 +18,8 @@ class Grafo {
         void leerEnlaces(std::ifstream &archivo);
         virtual void inicializarGrafo(int size) = 0;
         virtual void agregarArista(int indiceX, int indiceY) = 0;
-        virtual std::vector<std::string> recorridoBFS(std::string inicio, std::string destino) = 0;
+        std::vector<std::string> recorridoBFS(std::string inicio, std::string destino);
+        virtual void obtenerVecinos(int indice, std::vector<int>& vecinos) = 0;
         const std::vector<std::string>& getVertices() const;
     protected:
         std::vector<std::string> vertices;

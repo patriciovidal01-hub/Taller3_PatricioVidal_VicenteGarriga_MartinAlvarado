@@ -4,6 +4,8 @@
 
 #ifndef TALLER3_PATRICIOVIDAL_VICENTEGARRIGA_MARTINALVARADO_LISTAARCO_H
 #define TALLER3_PATRICIOVIDAL_VICENTEGARRIGA_MARTINALVARADO_LISTAARCO_H
+#include <format>
+
 #include "Grafo.h"
 #include <utility>
 #include <vector>
@@ -15,6 +17,7 @@ class ListaArco : public Grafo{
         ~ListaArco();
         void agregarArista(int indiceX, int indiceY) override;
         void inicializarGrafo(int size) override;
+        void obtenerVecinos(int indice, std::vector<int> &vecinos) override;
     private:
         std::vector<edge> aristas;
 
