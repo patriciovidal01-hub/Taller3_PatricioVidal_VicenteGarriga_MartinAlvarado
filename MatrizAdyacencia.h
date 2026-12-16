@@ -4,7 +4,6 @@
 #ifndef TALLER3_PATRICIOVIDAL_VICENTEGARRIGA_MARTINALVARADO_MATRIZADYACENCIA_H
 #define TALLER3_PATRICIOVIDAL_VICENTEGARRIGA_MARTINALVARADO_MATRIZADYACENCIA_H
 #include <vector>
-#include <string>
 #include "Grafo.h"
 
 class MatrizAdyacencia : public Grafo{

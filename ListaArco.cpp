@@ -5,7 +5,6 @@
 #include "ListaArco.h"
 #include <utility>
 #include <vector>
-#include <queue>
 using edge = std::pair<int, int>;
 using namespace std;
 

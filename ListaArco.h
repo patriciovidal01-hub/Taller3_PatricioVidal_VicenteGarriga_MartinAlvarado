@@ -4,8 +4,6 @@
 
 #ifndef TALLER3_PATRICIOVIDAL_VICENTEGARRIGA_MARTINALVARADO_LISTAARCO_H
 #define TALLER3_PATRICIOVIDAL_VICENTEGARRIGA_MARTINALVARADO_LISTAARCO_H
-#include <format>
-
 #include "Grafo.h"
 #include <utility>
 #include <vector>

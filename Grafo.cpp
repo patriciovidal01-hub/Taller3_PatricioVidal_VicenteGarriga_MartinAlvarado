@@ -9,6 +9,7 @@
 #include <vector>
 #include <string>
 #include <queue>
+#include <stack>
 using namespace std;
 
 Grafo::Grafo() = default;
@@ -99,6 +100,62 @@ std::vector<std::string> Grafo::recorridoBFS(std::string inicio, std::string des
         }
     return{};
 }
+
+std::vector<std::string> Grafo::recorridoDFS(std::string inicio, std::string destino) {
+    vector<int> padre;
+    vector<string> camino;
+    padre.assign(vertices.size(), -1);
+    vector<bool> visited(vertices.size(), false);
+    stack<int> check;
+    int indiceIn = -1;
+    int indiceDs = -1;
+    auto resultado = lower_bound(vertices.begin(), vertices.end(), inicio);
+    // Buscar la posición del primer articulo en la matriz
+    if (resultado != vertices.end() && *resultado == inicio) {
+        indiceIn = resultado - vertices.begin();
+    }
+    resultado = lower_bound(vertices.begin(), vertices.end(), destino);
+    // Buscar la posición del segundo articulo en la matriz
+    if (resultado != vertices.end() && *resultado == destino) {
+        indiceDs = resultado - vertices.begin();
+    }
+
+    if (indiceIn == -1 || indiceDs == -1) {
+        return {};
+    }
+    vector<int> vecinos;
+    check.push(indiceIn);
+    visited[indiceIn] = true;
+    while(!check.empty()) {
+        int p = check.top();
+        int indice = p;
+        check.pop();
+        if (indiceDs == indice) {
+            int actual = indiceDs;
+            while (actual != -1) {
+                camino.push_back(vertices[actual]);
+                actual = padre[actual];
+
+            }
+            reverse(camino.begin(), camino.end());
+            return camino;
+        }
+        vecinos.clear();
+        obtenerVecinos(indice, vecinos);
+
+        for (int i = 0; i < vecinos.size(); i++) {
+            int posicion = vecinos[i];
+            if (!visited[posicion]) {
+                check.push(posicion);
+                visited[posicion] = true;
+                padre[posicion] = indice;
+            }
+        }
+    }
+    return{};
+}
+
+
 
 
 const std::vector<std::string> &Grafo::getVertices() const {

@@ -4,11 +4,6 @@
 
 #include "MatrizAdyacencia.h"
 #include <vector>
-#include <queue>
-#include <iostream>
-#include <algorithm>
-#include <fstream>
-#include <stack>
 
 using namespace std;
 MatrizAdyacencia::MatrizAdyacencia(){};

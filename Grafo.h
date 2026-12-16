@@ -8,8 +8,6 @@
 #include <string>
 #include <fstream>
 
-
-
 class Grafo {
     public:
         Grafo();
@@ -19,6 +17,7 @@ class Grafo {
         virtual void inicializarGrafo(int size) = 0;
         virtual void agregarArista(int indiceX, int indiceY) = 0;
         std::vector<std::string> recorridoBFS(std::string inicio, std::string destino);
+        std::vector<std::string> recorridoDFS(std::string inicio, std::string destino);
         virtual void obtenerVecinos(int indice, std::vector<int>& vecinos) = 0;
         const std::vector<std::string>& getVertices() const;
     protected:
