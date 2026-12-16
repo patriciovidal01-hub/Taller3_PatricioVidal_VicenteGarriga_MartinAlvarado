@@ -7,6 +7,7 @@
 #include "MatrizAdyacencia.h"
 #include "ListaArco.h"
 #include "ListaAdyacencia.h"
+#include <chrono>
 
 using namespace std;
 
@@ -45,50 +46,109 @@ int main() {
     }
     if (f.is_open() && g.is_open()) {
         grafo->leerArticulos(f);
+        f.close();
         grafo->leerEnlaces(g);
-    } else {cout << "No se pudo cargar el archivo, lo sentimos" << endl; return 0;}
+        g.close();
+    } else {cout << "No se pudo cargar el archivo, lo sentimos" << endl; delete grafo; return 0;}
 
     vector<string> caminoBFS;
     vector<string> caminoDFS;
+    double ms = 0.0;
+    int opcion2 = 0;
 
     string inicio;
     string destino;
-    cout << "Elige el inicio de tu ruta: " << endl;
-    cin >> inicio;
 
-    cout << "Elige el destino de tu ruta: " << endl;
-    cin >> destino;
+    while (opcion2 == 0) {
 
-    caminoBFS = grafo->recorridoBFS(inicio, destino);
-    if (!caminoBFS.empty()) {
-        /*
-        cout << "------ BFS ------" << endl;
-        for (string s: caminoBFS) {
-            cout << s << " --- ";
+        cout << "Elige el inicio de tu ruta: " << endl;
+        cin >> inicio;
+
+        cout << "Elige el destino de tu ruta: " << endl;
+        cin >> destino;
+
+        for (int i = 0; i < 10; i++) {
+            auto tInicio = std::chrono::steady_clock::now();
+            caminoBFS = grafo->recorridoBFS(inicio, destino);
+            auto tFin = std::chrono::steady_clock::now();
+
+            cout << caminoBFS.size() << endl;
+            /*
+            if (!caminoBFS.empty()) {
+
+                cout << "------ BFS ------" << endl;
+                for (string s: caminoBFS) {
+                    cout << s << " --- ";
+                }
+                cout << endl;
+
+                int clicks = caminoBFS.size()-1;
+                cout << "BFS: " << clicks << " clicks" << endl;
+            } else {
+                cout << "BFS: sin camino" << endl;
+            }
+            caminoDFS = grafo->recorridoDFS(inicio, destino);
+            if (!caminoDFS.empty()) {
+                 cout << "------ DFS ------" << endl;
+                 for (string s: caminoDFS) {
+                     cout << s << " --- ";
+                 }
+                 cout << endl;
+
+                int clicks = caminoDFS.size()-1;
+                cout << "DFS: " << clicks << " clicks" << endl;
+            } else {
+                cout << "DFS: sin camino" << endl;
+            }
+            cout << "Aviso" << endl;
+            */
+            ms += std::chrono::duration<double, std::milli>(tFin - tInicio).count();
         }
-        cout << endl;
-        */
-        int clicks = caminoBFS.size()-1;
-        cout << "BFS: " << clicks << " clicks" << endl;
-    } else {
-        cout << "El camino no existe" << endl;
-    }
+        cout << "El tiempo BFS en ms es: " << (ms/10.0) << endl;
+        ms = 0.0;
 
-    caminoDFS = grafo->recorridoDFS(inicio, destino);
-    if (!caminoDFS.empty()) {
-       /* cout << "------ DFS ------" << endl;
-        for (string s: caminoDFS) {
-            cout << s << " --- ";
+        for (int i = 0; i < 10; i++) {
+            auto tInicio = std::chrono::steady_clock::now();
+            caminoDFS = grafo->recorridoDFS(inicio, destino);
+            auto tFin = std::chrono::steady_clock::now();
+
+            cout << caminoDFS.size() << endl;
+            /*
+            if (!caminoBFS.empty()) {
+
+                cout << "------ BFS ------" << endl;
+                for (string s: caminoBFS) {
+                    cout << s << " --- ";
+                }
+                cout << endl;
+
+                int clicks = caminoBFS.size()-1;
+                cout << "BFS: " << clicks << " clicks" << endl;
+            } else {
+                cout << "BFS: sin camino" << endl;
+            }
+            caminoDFS = grafo->recorridoDFS(inicio, destino);
+            if (!caminoDFS.empty()) {
+                 cout << "------ DFS ------" << endl;
+                 for (string s: caminoDFS) {
+                     cout << s << " --- ";
+                 }
+                 cout << endl;
+
+                int clicks = caminoDFS.size()-1;
+                cout << "DFS: " << clicks << " clicks" << endl;
+            } else {
+                cout << "DFS: sin camino" << endl;
+            }
+            cout << "Aviso" << endl;
+            */
+            ms += std::chrono::duration<double, std::milli>(tFin - tInicio).count();
         }
-        cout << endl;
-        */
-        int clicks = caminoDFS.size()-1;
-        cout << "DFS: " << clicks << " clicks" << endl;
-    } else {
-        cout << "El camino no existe" << endl;
-    }
+        cout << "El tiempo DFS en ms es: " << (ms/10.0) << endl;
+        ms = 0.0;
 
-    f.close();
-    g.close();
+        cout << "Aviso" << endl;
+        cin >> opcion2;
+    }
     delete grafo;
 }
