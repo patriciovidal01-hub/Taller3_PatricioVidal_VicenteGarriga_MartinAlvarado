@@ -31,7 +31,7 @@ vector<string> MatrizAdyacencia::recorridoBFS(string inicio, string destino) {
     vector<string> camino;
     padre.assign(vertices.size(), -1);
     vector<bool> visited(vertices.size(), false);
-    queue<pair<int, int>> check;
+    queue<int> check;
     int indiceIn = -1;
     int indiceDs = -1;
     auto resultado = lower_bound(vertices.begin(), vertices.end(), inicio);
@@ -48,13 +48,11 @@ vector<string> MatrizAdyacencia::recorridoBFS(string inicio, string destino) {
     if (indiceIn == -1 || indiceDs == -1) {
         return {};
     }
-    int distancia = 0;
-    check.push(pair(indiceIn, 0));
+    check.push(indiceIn);
     visited[indiceIn] = true;
     while(!check.empty()) {
-        pair<int, int> p = check.front();
-        int indice = p.first;
-        int distancia = p.second;
+        int p = check.front();
+        int indice = p;
         check.pop();
         if (indiceDs == indice) {
             int actual = indiceDs;
@@ -70,7 +68,7 @@ vector<string> MatrizAdyacencia::recorridoBFS(string inicio, string destino) {
 
         for (int i = 0; i < aristas.size(); i++) {
             if (!visited[i] && aristas[i] == 1) {
-                check.push(pair(i, distancia+1));
+                check.push(i);
                 visited[i] = true;
                 padre[i] = indice;
             }
